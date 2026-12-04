@@ -1,0 +1,3 @@
+using Microsoft.EntityFrameworkCore; using StockPilot.Web.Models;
+namespace StockPilot.Web.Data;
+public class StockPilotDbContext(DbContextOptions<StockPilotDbContext> options):DbContext(options){public DbSet<Product> Products=>Set<Product>();protected override void OnModelCreating(ModelBuilder m){m.Entity<Product>().HasIndex(p=>p.Sku).IsUnique();m.Entity<Product>().Property(p=>p.UnitPrice).HasPrecision(18,2);}}
