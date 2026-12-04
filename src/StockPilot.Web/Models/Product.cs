@@ -1,0 +1,3 @@
+using System.ComponentModel.DataAnnotations;
+namespace StockPilot.Web.Models;
+public class Product { public int Id {get;set;} [Required,StringLength(40)] public string Sku {get;set;}=""; [Required,StringLength(120)] public string Name {get;set;}=""; [StringLength(80)] public string Category {get;set;}=""; [Range(0,999999999)] public decimal UnitPrice {get;set;} [Range(0,1000000)] public int ReorderLevel {get;set;} public int QuantityOnHand {get;set;} }
